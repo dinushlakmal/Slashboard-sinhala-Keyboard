@@ -1442,7 +1442,7 @@
                     </p>
 
                     <div class="hero-ctas">
-                        <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-play-beta-trigger">
+                        <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                             <span>▶</span>
                             <span data-si="Google Play වෙතින් ගන්න" data-en="Get on Google Play">Google Play වෙතින් ගන්න</span>
                         </a>
@@ -1775,6 +1775,10 @@
                             <a href="apps.html#officelite" class="btn btn-ghost">
                                 <span data-si="සම්පූර්ණ විස්තර බලන්න →" data-en="View Full Features →">සම්පූර්ණ විස්තර බලන්න →</span>
                             </a>
+                            <a href="officelite-privacy.html" class="btn btn-ghost">
+                                <span>🔒</span>
+                                <span data-si="Privacy Policy" data-en="Privacy Policy">Privacy Policy</span>
+                            </a>
                         </div>
                         <div class="sc-existing-note" style="background: rgba(99, 102, 241, 0.14); border-color: rgba(129, 140, 248, 0.42); color: #e0e7ff;"
                              data-si="🛡️ Google Play Store හි නිකුත් වන තුරු නිල GitHub APK ලින්ක් එකෙන් දැන්ම Download කරගන්න. 100% Offline, MediaStore &amp; SAF (Scoped Storage) — කිසිදු ගොනුවක් බාහිර සර්වරයකට යවන්නේ නැත."
@@ -1853,7 +1857,7 @@
                             </p>
                         </div>
                         <div class="dl-btns">
-                            <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-play-beta-trigger">
+                            <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                                 <span>▶</span>
                                 <span data-si="Google Play Store" data-en="Google Play Store">Google Play Store</span>
                             </a>
@@ -2011,7 +2015,7 @@
 
     <!-- Mobile Sticky Bottom Quick Bar -->
     <div class="mobile-dock" aria-label="Quick Actions">
-        <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-play-beta-trigger">
+        <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <span>▶</span> <span data-si="Play Store" data-en="Play Store">Play Store</span>
         </a>
         <a href="#windows" class="btn btn-windows js-windows-download">
@@ -2019,44 +2023,7 @@
         </a>
     </div>
 
-    <!-- Google Play Beta Testing Application Modal -->
-    <div class="modal-backdrop" id="betaModal" role="dialog" aria-modal="true" aria-labelledby="betaModalTitle">
-        <div class="modal-card">
-            <button type="button" class="modal-close-x" id="closeBetaModal" aria-label="Close">✕</button>
-            <div style="font-size: 2.2rem; margin-bottom: 8px;">🧪</div>
-            <h3 id="betaModalTitle" style="font-size: 1.28rem; margin-bottom: 8px;"
-                data-si="Google Play Beta Testing වලට Apply කරන්න"
-                data-en="Join Google Play Beta Testing">
-                Google Play Beta Testing වලට Apply කරන්න
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;"
-               data-si="Play Store එකෙන් Slashboard download කරගන්න ඔබේ Phone එකේ Play Store Gmail ලිපිනය පහළින් Submit කරන්න. එය අපගේ email එකට ලැබුණු පසු ඔබව Beta Testing සඳහා එකතු කරනු ලැබේ."
-               data-en="Enter the Gmail address signed into your Google Play Store below. Once submitted, we will receive your Gmail and add you to the Beta tester list.">
-                Play Store එකෙන් Slashboard download කරගන්න ඔබේ Phone එකේ Play Store Gmail ලිපිනය පහළින් Submit කරන්න. එය අපගේ email එකට ලැබුණු පසු ඔබව Beta Testing සඳහා එකතු කරනු ලැබේ.
-            </p>
-            <form class="beta-form" id="modalBetaForm" novalidate>
-                <input type="email" id="modalBetaEmail" class="beta-input" placeholder="yourname@gmail.com" autocomplete="email" required aria-label="Your Google Play Gmail address">
-                <button type="submit" id="modalBetaSubmit" class="btn btn-primary" style="width: 100%;"
-                        data-si="📩 Gmail Submit කරන්න (Beta Apply)"
-                        data-en="📩 Submit Gmail for Beta">
-                    📩 Gmail Submit කරන්න (Beta Apply)
-                </button>
-                <div id="modalBetaStatus" class="beta-status" style="text-align: center;" role="status" aria-live="polite"></div>
-            </form>
-            <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px;">
-                <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" id="betaDirectPlayBtn" class="play-direct-link" style="margin-top: 0;"
-                   data-si="දැනටමත් Approved ද? කෙලින්ම Google Play වෙත යන්න →"
-                   data-en="Already approved? Open Google Play Store →">
-                    දැනටමත් Approved ද? කෙලින්ම Google Play වෙත යන්න →
-                </a>
-                <a href="https://github.com/dinushlakmal/Slashboard-sinhala-Keyboard/releases" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); font-size: 0.78rem; text-decoration: none;"
-                   data-si="නැතිනම් GitHub වෙතින් Direct APK ගන්න"
-                   data-en="Or grab the Direct APK from GitHub Releases">
-                    නැතිනම් GitHub වෙතින් Direct APK ගන්න
-                </a>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Windows Download Placeholder Modal (Shown only while WINDOWS_DOWNLOAD_URL is empty) -->
     <div class="modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
@@ -2169,35 +2136,8 @@
             if (e.target === winModal) winModal.classList.remove('open');
         });
 
-        // 1B. Google Play Beta Testing Gmail Application (Modal + Inline Form -> dinushlakmal01@gmail.com)
-        const DEVELOPER_EMAIL = "dinushlakmal01@gmail.com";
-        const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.slashbord";
-        const betaModal = document.getElementById('betaModal');
-        const closeBetaModal = document.getElementById('closeBetaModal');
-        const modalBetaEmail = document.getElementById('modalBetaEmail');
-        const modalBetaForm = document.getElementById('modalBetaForm');
-        const modalBetaSubmit = document.getElementById('modalBetaSubmit');
-        const modalBetaStatus = document.getElementById('modalBetaStatus');
-        const inlineBetaForm = document.getElementById('inlineBetaForm');
-        const inlineBetaEmail = document.getElementById('inlineBetaEmail');
-        const inlineBetaSubmit = document.getElementById('inlineBetaSubmit');
-        const inlineBetaStatus = document.getElementById('inlineBetaStatus');
-
-        document.querySelectorAll('.js-play-beta-trigger').forEach((link) => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                betaModal?.classList.add('open');
-                setTimeout(() => modalBetaEmail?.focus(), 80);
-            });
-        });
-
-        closeBetaModal?.addEventListener('click', () => betaModal?.classList.remove('open'));
-        betaModal?.addEventListener('click', (e) => {
-            if (e.target === betaModal) betaModal.classList.remove('open');
-        });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                betaModal?.classList.remove('open');
                 winModal?.classList.remove('open');
             }
         });

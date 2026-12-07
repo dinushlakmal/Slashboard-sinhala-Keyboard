@@ -857,9 +857,9 @@
                             </div>
                         </div>
                         <div class="app-actions">
-                            <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-slashboard-beta-trigger">
+                            <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                                 <span>▶</span>
-                                <span data-si="Google Play Store (Beta)" data-en="Google Play Store (Beta)">Google Play Store (Beta)</span>
+                                <span data-si="Google Play Store" data-en="Google Play Store">Google Play Store</span>
                             </a>
                             <a href="https://github.com/dinushlakmal/Slashboard-sinhala-Keyboard/releases" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
                                 <span>📦</span>
@@ -1440,6 +1440,10 @@
                                     <span>📦</span>
                                     <span data-si="Officelite APK Download කරන්න (v1.0.1)" data-en="Download Officelite APK (v1.0.1)">Officelite APK Download කරන්න (v1.0.1)</span>
                                 </a>
+                                <a href="officelite-privacy.html" class="btn btn-ghost">
+                                    <span>🔒</span>
+                                    <span data-si="Officelite Privacy Policy" data-en="Officelite Privacy Policy">Officelite Privacy Policy</span>
+                                </a>
                                 <a href="https://github.com/dinushlakmal/Slashboard-sinhala-Keyboard/releases" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                                     <span>🔗</span>
                                     <span data-si="GitHub Releases බලන්න" data-en="View GitHub Releases">GitHub Releases බලන්න</span>
@@ -1810,40 +1814,6 @@
         </div>
     </div>
 
-    <!-- Slashboard Beta Apply Modal -->
-    <div class="modal-backdrop" id="slashboardBetaModal" role="dialog" aria-modal="true" aria-labelledby="slashboardModalTitle">
-        <div class="modal-card">
-            <button type="button" class="modal-close-x" id="closeSlashboardModal" aria-label="Close">✕</button>
-            <div style="font-size: 2.2rem; margin-bottom: 8px;">🧪</div>
-            <h3 id="slashboardModalTitle" style="font-size: 1.24rem; margin-bottom: 8px;"
-                data-si="Slashboard — Google Play Beta Apply"
-                data-en="Slashboard — Join Google Play Beta">
-                Slashboard — Google Play Beta Apply
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;"
-               data-si="Play Store එකෙන් Slashboard download කරගන්න ඔබේ Play Store Gmail ලිපිනය පහළින් Submit කරන්න. (එකවරක් Apply කළොත් ScanCraft සඳහාත් Play Store වෙතින් Beta ලබාගත හැක!)"
-               data-en="Enter your Google Play Gmail below to join Slashboard Beta testing (applying once covers ScanCraft Beta on Google Play too).">
-                Play Store එකෙන් Slashboard download කරගන්න ඔබේ Play Store Gmail ලිපිනය පහළින් Submit කරන්න. (එකවරක් Apply කළොත් ScanCraft සඳහාත් Play Store වෙතින් Beta ලබාගත හැක!)
-            </p>
-            <form class="beta-form" id="slashboardModalForm" novalidate>
-                <input type="email" id="slashboardModalEmail" class="beta-input" placeholder="yourname@gmail.com" autocomplete="email" required aria-label="Your Google Play Gmail address">
-                <button type="submit" id="slashboardModalSubmit" class="btn btn-primary" style="width: 100%;"
-                        data-si="📩 Gmail Submit කරන්න (Beta Apply)"
-                        data-en="📩 Submit Gmail for Beta">
-                    📩 Gmail Submit කරන්න (Beta Apply)
-                </button>
-                <div id="slashboardModalStatus" class="beta-status" style="text-align: center;" role="status" aria-live="polite"></div>
-            </form>
-            <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; align-items: center;">
-                <a href="https://play.google.com/store/apps/details?id=com.slashbord" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); font-size: 0.84rem; font-weight: 700; text-decoration: none;"
-                   data-si="දැනටමත් Approved ද? කෙලින්ම Google Play වෙත යන්න →"
-                   data-en="Already approved? Open Google Play Store →">
-                    දැනටමත් Approved ද? කෙලින්ම Google Play වෙත යන්න →
-                </a>
-            </div>
-        </div>
-    </div>
-
     <script>
         // =========================================================================
         // 👇 SCANCRAFT GOOGLE PLAY BETA LINK (com.slashstudios.scancraft)
@@ -1854,9 +1824,6 @@
         const scancraftModal = document.getElementById('scancraftBetaModal');
         const closeScancraftModal = document.getElementById('closeScancraftModal');
         const scancraftModalEmail = document.getElementById('scancraftModalEmail');
-        const slashboardModal = document.getElementById('slashboardBetaModal');
-        const closeSlashboardModal = document.getElementById('closeSlashboardModal');
-        const slashboardModalEmail = document.getElementById('slashboardModalEmail');
 
         // Configure ScanCraft Play Store Beta download buttons
         document.querySelectorAll('.js-scancraft-play-btn').forEach((btn) => {
@@ -1890,12 +1857,9 @@
 
         closeScancraftModal?.addEventListener('click', () => scancraftModal?.classList.remove('open'));
         scancraftModal?.addEventListener('click', (e) => { if (e.target === scancraftModal) scancraftModal.classList.remove('open'); });
-        closeSlashboardModal?.addEventListener('click', () => slashboardModal?.classList.remove('open'));
-        slashboardModal?.addEventListener('click', (e) => { if (e.target === slashboardModal) slashboardModal.classList.remove('open'); });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 scancraftModal?.classList.remove('open');
-                slashboardModal?.classList.remove('open');
             }
         });
 
