@@ -1145,16 +1145,16 @@
             to { opacity: 1; }
         }
 
-        /* Scroll Reveal Animation */
+        /* Scroll Reveal Animation - Always visible by default across all devices */
         .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 1 !important;
+            transform: none !important;
+            transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
         .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+            opacity: 1 !important;
+            transform: none !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1164,6 +1164,50 @@
                 opacity: 1 !important;
                 transform: none !important;
             }
+        }
+
+        /* Guide, Cheat Sheet & Tools Styles (from home.html) */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 22px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .card:hover { transform: translateY(-3px); border-color: var(--border-bright); }
+        .step-num {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: rgba(56, 189, 248, 0.16); color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            display: grid; place-items: center; font-weight: 800; margin-bottom: 12px;
+        }
+        .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+        .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+        .cheat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .cheat-item {
+            background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+            border-radius: 14px; padding: 14px; display: flex;
+            justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .kbd {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0b1120; border: 1px solid rgba(148, 163, 184, 0.25);
+            border-bottom-width: 3px; border-radius: 8px; padding: 3px 9px;
+            font-size: 0.84rem; color: var(--cyan); font-weight: 700;
+        }
+        .si-val { font-size: 1.05rem; font-weight: 700; color: var(--emerald); }
+        .card-thumb {
+            width: 100%; display: block; border-radius: 14px;
+            aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: linear-gradient(135deg, #0b2545, #0f3d4c);
+        }
+        .quick-nav {
+            display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0;
+        }
+        @media (max-width: 900px) {
+            .steps-grid, .two-col { grid-template-columns: 1fr; }
+            .cheat-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         /* Responsive Breakpoints */
@@ -1393,11 +1437,13 @@
 
             <nav class="nav-links" aria-label="Primary">
                 <a href="apps.html" class="nav-apps-tab" data-si="🚀 අපගේ ඇප්" data-en="🚀 All Apps">🚀 අපගේ ඇප්</a>
+                <a href="#android-setup" data-si="Android Setup" data-en="Android Setup">Android Setup</a>
                 <a href="#windows" data-si="Windows PC" data-en="Windows PC">Windows PC</a>
-                <a href="#officelite-preview" data-si="Officelite (අලුත්)" data-en="Officelite (New)">Officelite (අලුත්)</a>
+                <a href="#singlish-chart" data-si="Singlish උදාහරණ" data-en="Singlish Examples">Singlish උදාහරණ</a>
+                <a href="#smart-tools" data-si="මුදල් පොත &amp; POS" data-en="Wallet &amp; POS">මුදල් පොත &amp; POS</a>
+                <a href="#officelite-preview" data-si="Officelite" data-en="Officelite">Officelite</a>
                 <a href="#scancraft-preview" data-si="ScanCraft" data-en="ScanCraft">ScanCraft</a>
                 <a href="#try" data-si="ටයිප් කරලා බලන්න" data-en="Try Live">ටයිප් කරලා බලන්න</a>
-                <a href="home.html" data-si="භාවිතා කරන හැටි" data-en="User Guide">භාවිතා කරන හැටි</a>
                 <a href="#download" data-si="Download" data-en="Download">Download</a>
             </nav>
 
@@ -1412,12 +1458,15 @@
         </div>
         <div class="mobile-drawer" id="mobileDrawer">
             <a href="apps.html" data-si="🚀 අපගේ සියලුම ඇප් — All Apps (100% Free!)" data-en="🚀 All Slash Studios Apps (100% Free!)">🚀 අපගේ සියලුම ඇප් — All Apps (100% Free!)</a>
-            <a href="#officelite-preview" data-si="📚 Officelite — All-in-One Document Reader (අලුත්!)" data-en="📚 Officelite — All-in-One Document Reader (New!)">📚 Officelite — All-in-One Document Reader (අලුත්!)</a>
-            <a href="#scancraft-preview" data-si="📄 ScanCraft — PDF &amp; ID Scanner (Beta Live!)" data-en="📄 ScanCraft — PDF &amp; ID Scanner (Beta Live!)">📄 ScanCraft — PDF &amp; ID Scanner (Beta Live!)</a>
-            <a href="#windows" data-si="💻 Windows PC සිංහල ටයිපින්" data-en="💻 Windows PC Sinhala Typing">💻 Windows PC සිංහල ටයිපින්</a>
+            <a href="#android-setup" data-si="📱 1. Android Phone එකේ සක්‍රීය කරන හැටි" data-en="📱 1. Android Setup (3 Easy Steps)">📱 1. Android Phone එකේ සක්‍රීය කරන හැටි</a>
+            <a href="#windows" data-si="💻 2. Windows PC සිංහල ටයිපින්" data-en="💻 2. Windows PC Sinhala Typing">💻 2. Windows PC සිංහල ටයිපින්</a>
+            <a href="#singlish-chart" data-si="🔤 3. සරල Singlish උදාහරණ" data-en="🔤 3. Everyday Singlish Cheat Sheet">🔤 3. සරල Singlish උදාහරණ</a>
+            <a href="#smart-tools" data-si="💼 4. මුදල් පොත (Smart Wallet) &amp; Mini-POS" data-en="💼 4. Smart Wallet &amp; Mini-POS">💼 4. මුදල් පොත (Smart Wallet) &amp; Mini-POS</a>
+            <a href="#officelite-preview" data-si="📚 5. Officelite — All-in-One Document Reader (අලුත්!)" data-en="📚 5. Officelite — All-in-One Document Reader (New!)">📚 5. Officelite — All-in-One Document Reader (අලුත්!)</a>
+            <a href="#scancraft-preview" data-si="📄 6. ScanCraft — PDF &amp; ID Scanner (Beta Live!)" data-en="📄 6. ScanCraft — PDF &amp; ID Scanner (Beta Live!)">📄 6. ScanCraft — PDF &amp; ID Scanner (Beta Live!)</a>
             <a href="#try" data-si="⌨️ දැන්ම ටයිප් කරලා බලන්න" data-en="⌨️ Try Live Typing">⌨️ දැන්ම ටයිප් කරලා බලන්න</a>
             <a href="#features" data-si="✨ ප්‍රධාන පහසුකම්" data-en="✨ Key Features">✨ ප්‍රධාන පහසුකම්</a>
-            <a href="home.html" data-si="📘 භාවිතා කරන හැටි (Guide)" data-en="📘 User Guide">📘 භාවිතා කරන හැටි (Guide)</a>
+            <a href="#download" data-si="⬇️ Download Center" data-en="⬇️ Download Center">⬇️ Download Center</a>
             <a href="privacy.html" data-si="🔒 Privacy Policy" data-en="🔒 Privacy Policy">🔒 Privacy Policy</a>
         </div>
     </header>
@@ -1474,6 +1523,15 @@
                         <div class="trust-item"><span class="check">✓</span> <span data-si="100% නොමිලේ" data-en="100% Free">100% නොමිලේ</span></div>
                         <div class="trust-item"><span class="check">✓</span> <span data-si="Internet නැතුව වැඩ" data-en="Works 100% Offline">Internet නැතුව වැඩ</span></div>
                         <div class="trust-item"><span class="check">✓</span> <span data-si="පෞද්ගලික දත්ත සුරක්ෂිතයි" data-en="Zero Keylogging">පෞද්ගලික දත්ත සුරක්ෂිතයි</span></div>
+                    </div>
+
+                    <div class="quick-nav">
+                        <a href="#android-setup" class="btn btn-ghost btn-sm" data-si="1. Android Setup" data-en="1. Android Setup">1. Android Setup</a>
+                        <a href="#windows" class="btn btn-windows btn-sm" data-si="2. Windows PC (අලුත්)" data-en="2. Windows PC (New)">2. Windows PC (අලුත්)</a>
+                        <a href="#singlish-chart" class="btn btn-ghost btn-sm" data-si="3. Singlish උදාහරණ" data-en="3. Singlish Examples">3. Singlish උදාහරණ</a>
+                        <a href="#smart-tools" class="btn btn-ghost btn-sm" data-si="4. Smart Wallet &amp; POS" data-en="4. Smart Wallet &amp; POS">4. Smart Wallet &amp; POS</a>
+                        <a href="#scancraft-preview" class="btn btn-scancraft btn-sm" data-si="5. ScanCraft" data-en="5. ScanCraft">5. ScanCraft</a>
+                        <a href="#officelite-preview" class="btn btn-officelite btn-sm" data-si="6. Officelite" data-en="6. Officelite">6. Officelite</a>
                     </div>
                 </div>
 
@@ -1669,6 +1727,114 @@
                             ඔබ ටයිප් කරන මැසේජ්, Password හෝ බැංකු විස්තර කිසිවක් අපි එකතු කරන්නේ නෑ. හැමදේම ඔබේ උපාංගය ඇතුළෙම විතරයි.
                         </p>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Android 3-Step Setup Guide (from home.html) -->
+        <section id="android-setup" class="reveal">
+            <div class="container">
+                <div class="sec-head">
+                    <span class="sec-kicker mono">EASY 3-STEP SETUP</span>
+                    <h2 data-si="1. Android Phone එකේ කීබෝඩ් එක සක්‍රීය කරන හැටි" data-en="1. Enable Slashboard on Android (3 Easy Steps)">1. Android Phone එකේ කීබෝඩ් එක සක්‍රීය කරන හැටි</h2>
+                    <p class="sec-sub" data-si="පියවර 3යි — තත්පර 30න් ඉවරයි." data-en="Just 3 quick steps and you are ready to type.">පියවර 3යි — තත්පර 30න් ඉවරයි.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="card">
+                        <div class="step-num">1</div>
+                        <h3 data-si="ඇප් එක විවෘත කර Enable කරන්න" data-en="Open App &amp; Enable Keyboard">ඇප් එක විවෘත කර Enable කරන්න</h3>
+                        <p data-si="Slashboard ඇප් එක open කරලා 'Enable Keyboard' බොත්තම ඔබන්න. Settings වලින් Slashboard switch එක ON කරන්න."
+                           data-en="Open Slashboard, tap 'Enable Keyboard', and switch on Slashboard in Android language settings.">
+                            Slashboard ඇප් එක open කරලා 'Enable Keyboard' බොත්තම ඔබන්න. Settings වලින් Slashboard switch එක ON කරන්න.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">2</div>
+                        <h3 data-si="ප්‍රධාන කීබෝඩ් එක ලෙස තෝරන්න" data-en="Select as Default Keyboard">ප්‍රධාන කීබෝඩ් එක ලෙස තෝරන්න</h3>
+                        <p data-si="'Select Keyboard' බොත්තම ඔබලා Slashboard තෝරන්න. දැන් WhatsApp, Facebook, SMS හැමතැනම සිංහල ටයිප් කරන්න පුළුවන්."
+                           data-en="Tap 'Select Keyboard' and pick Slashboard. Now you can type Sinhala in WhatsApp, Facebook, and every app.">
+                            'Select Keyboard' බොත්තම ඔබලා Slashboard තෝරන්න. දැන් WhatsApp, Facebook, SMS හැමතැනම සිංහල ටයිප් කරන්න පුළුවන්.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div class="step-num">3</div>
+                        <h3 data-si="භාෂාව සහ Theme එක තෝරන්න" data-en="Switch Language &amp; Theme">භාෂාව සහ Theme එක තෝරන්න</h3>
+                        <p data-si="කීබෝඩ් එකේ 'සිං / EN' බොත්තමෙන් ඕනෑම වෙලාවක සිංහල සහ ඉංග්‍රීසි මාරු කරන්න. Themes ටැබ් එකෙන් කැමති රූපයක් දාගන්න."
+                           data-en="Tap the 'සිං / EN' key anytime to switch languages, and customize backgrounds in the Themes tab.">
+                            කීබෝඩ් එකේ 'සිං / EN' බොත්තමෙන් ඕනෑම වෙලාවක සිංහල සහ ඉංග්‍රීසි මාරු කරන්න. Themes ටැබ් එකෙන් කැමති රූපයක් දාගන්න.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Everyday Singlish Cheat Sheet (from home.html) -->
+        <section id="singlish-chart" class="reveal">
+            <div class="container">
+                <div class="sec-head">
+                    <span class="sec-kicker mono">SINGLISH CHEAT SHEET</span>
+                    <h2 data-si="2. සරල Singlish උදාහරණ" data-en="2. Everyday Singlish Cheat Sheet">2. සරල Singlish උදාහරණ</h2>
+                    <p class="sec-sub" data-si="මේ වගේ සාමාන්‍යයෙන් ටයිප් කරන විදියටම ලියන්න — Android සහ Windows දෙකේම එකම විදියයි!"
+                       data-en="Works identically on both Android and Windows PC.">
+                        මේ වගේ සාමාන්‍යයෙන් ටයිප් කරන විදියටම ලියන්න — Android සහ Windows දෙකේම එකම විදියයි!
+                    </p>
+                </div>
+
+                <div class="cheat-grid">
+                    <div class="cheat-item"><span class="kbd">kohomadha</span><span class="si-val">කොහොමද</span></div>
+                    <div class="cheat-item"><span class="kbd">oyata</span><span class="si-val">ඔයට</span></div>
+                    <div class="cheat-item"><span class="kbd">adharei</span><span class="si-val">ආදරෙයි</span></div>
+                    <div class="cheat-item"><span class="kbd">gedhara</span><span class="si-val">ගෙදර</span></div>
+                    <div class="cheat-item"><span class="kbd">krama</span><span class="si-val">ක්‍රම</span></div>
+                    <div class="cheat-item"><span class="kbd">vidhyaa</span><span class="si-val">විද්‍යා</span></div>
+                    <div class="cheat-item"><span class="kbd">nng</span><span class="si-val">ඟ්</span></div>
+                    <div class="cheat-item"><span class="kbd">nndh</span><span class="si-val">ඳ්</span></div>
+                    <div class="cheat-item"><span class="kbd">amx</span><span class="si-val">අං</span></div>
+                    <div class="cheat-item"><span class="kbd">shri</span><span class="si-val">ශ්‍රි</span></div>
+                    <div class="cheat-item"><span class="kbd">thx</span><span class="si-val">ස්තූතියි</span></div>
+                    <div class="cheat-item"><span class="kbd">mcn</span><span class="si-val">මචන්</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Smart Wallet & Mini-POS (from home.html) -->
+        <section id="smart-tools" class="reveal">
+            <div class="container">
+                <div class="sec-head">
+                    <span class="sec-kicker mono">SMART WALLET &amp; MINI-POS</span>
+                    <h2 data-si="3. මුදල් පොත (Smart Wallet) සහ Mini-POS" data-en="3. Smart Wallet &amp; Mini-POS Tools">3. මුදල් පොත (Smart Wallet) සහ Mini-POS</h2>
+                    <p class="sec-sub" data-si="ව්‍යාපාරිකයන්ටත්, දෛනික වියදම් බලන හැමෝටමත් ප්‍රයෝජනවත් පහසුකම්."
+                       data-en="Helpful everyday tools built right inside Slashboard.">
+                        ව්‍යාපාරිකයන්ටත්, දෛනික වියදම් බලන හැමෝටමත් ප්‍රයෝජනවත් පහසුකම්.
+                    </p>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; border-radius: 14px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.95), rgba(52, 211, 153, 0.15)); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px; gap: 8px;">
+                            <span style="font-size: 2.8rem;">💼</span>
+                            <span class="mono" style="font-size: 0.85rem; color: var(--cyan); font-weight: 700;">+2500 Order / -450 Petrol</span>
+                            <span style="font-size: 0.78rem; color: var(--emerald); font-weight: 600;">Cash • Bank • Card • Auto Draft</span>
+                        </div>
+                        <h3 data-si="💼 මුදල් පොත (Smart Wallet)" data-en="💼 Smart Wallet (Money Book)">💼 මුදල් පොත (Smart Wallet)</h3>
+                        <p data-si="කීබෝඩ් එකෙන්ම '-450 Petrol' හෝ '+2500 Order' වගේ කෙටියෙන් ටයිප් කරලා එවෙලෙම වියදම්/ආදායම් සටහන් කරන්න. ටයිප් කරද්දී Back වුණත් ඔබ ලියපු ටික මැකෙන්නේ නෑ."
+                           data-en="Log expenses or income in seconds like '-450 Petrol' or '+2500 Order' with Cash/Bank/Card tracking and automatic draft saving.">
+                            කීබෝඩ් එකෙන්ම '-450 Petrol' හෝ '+2500 Order' වගේ කෙටියෙන් ටයිප් කරලා එවෙලෙම වියදම්/ආදායම් සටහන් කරන්න. ටයිප් කරද්දී Back වුණත් ඔබ ලියපු ටික මැකෙන්නේ නෑ.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <div style="width: 100%; height: 180px; border-radius: 14px; background: linear-gradient(135deg, rgba(52, 211, 153, 0.18), rgba(15, 23, 42, 0.95), rgba(56, 189, 248, 0.15)); border: 1px solid rgba(52, 211, 153, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px; gap: 8px;">
+                            <span style="font-size: 2.8rem;">🧾</span>
+                            <span class="mono" style="font-size: 0.85rem; color: var(--emerald); font-weight: 700;">PDF &amp; Image WhatsApp Invoices</span>
+                            <span style="font-size: 0.78rem; color: var(--cyan); font-weight: 600;">Itemized Bills in 5 Seconds</span>
+                        </div>
+                        <h3 data-si="🧾 Mini-POS සහ WhatsApp බිල්පත්" data-en="🧾 Mini-POS &amp; WhatsApp Invoices">🧾 Mini-POS සහ WhatsApp බිල්පත්</h3>
+                        <p data-si="Online ව්‍යාපාර කරන අයට පාරිභෝගිකයාගේ නම, භාණ්ඩ සහ මිල දාලා තත්පර කීපයෙන් PDF හෝ Image බිල්පතක් හදලා කෙලින්ම WhatsApp කරන්න පුළුවන්."
+                           data-en="Build itemized customer bills and share crisp PDF or PNG receipts directly into WhatsApp chats in seconds.">
+                            Online ව්‍යාපාර කරන අයට පාරිභෝගිකයාගේ නම, භාණ්ඩ සහ මිල දාලා තත්පර කීපයෙන් PDF හෝ Image බිල්පතක් හදලා කෙලින්ම WhatsApp කරන්න පුළුවන්.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2116,14 +2282,23 @@
 
     <script>
         // =========================================================================
-        // 👇 WINDOWS DOWNLOAD LINK: මෙතන ඔබේ Windows Download Link එක Paste කරන්න!
+        // 👇 DEVELOPER & OFFICIAL PLAY STORE CONSTANTS
         // =========================================================================
+        const DEVELOPER_EMAIL = "dinushlakmal01@gmail.com";
+        const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.slashbord";
         const WINDOWS_DOWNLOAD_URL = "https://github.com/dinushlakmal/Slashboard-sinhala-Keyboard/releases/download/v4.2.4/Slashboard_Setup.exe";
-
-        // =========================================================================
-        // 👇 SCANCRAFT GOOGLE PLAY BETA LINK (com.slashstudios.scancraft)
-        // =========================================================================
         const SCANCRAFT_PLAY_URL = "https://play.google.com/store/apps/details?id=com.slashstudios.scancraft";
+        const OFFICELITE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.slashstudios.officelite";
+
+        // Beta form elements (safe query with null protection)
+        const modalBetaForm = document.getElementById('modalBetaForm');
+        const modalBetaEmail = document.getElementById('modalBetaEmail');
+        const modalBetaSubmit = document.getElementById('modalBetaSubmit');
+        const modalBetaStatus = document.getElementById('modalBetaStatus');
+        const inlineBetaForm = document.getElementById('inlineBetaForm');
+        const inlineBetaEmail = document.getElementById('inlineBetaEmail');
+        const inlineBetaSubmit = document.getElementById('inlineBetaSubmit');
+        const inlineBetaStatus = document.getElementById('inlineBetaStatus');
 
         // 1. Configure Windows download buttons automatically
         const winButtons = document.querySelectorAll('.js-windows-download');
@@ -2229,15 +2404,19 @@
             }
         }
 
-        modalBetaForm?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            submitBetaGmail(modalBetaEmail, modalBetaSubmit, modalBetaStatus, 'Play Store Button Modal');
-        });
+        if (modalBetaForm) {
+            modalBetaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitBetaGmail(modalBetaEmail, modalBetaSubmit, modalBetaStatus, 'Play Store Button Modal');
+            });
+        }
 
-        inlineBetaForm?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            submitBetaGmail(inlineBetaEmail, inlineBetaSubmit, inlineBetaStatus, 'Download Center Beta Form');
-        });
+        if (inlineBetaForm) {
+            inlineBetaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitBetaGmail(inlineBetaEmail, inlineBetaSubmit, inlineBetaStatus, 'Download Center Beta Form');
+            });
+        }
 
         // 1C. ScanCraft Google Play Beta Download & Apply Modal Handler
         const scancraftModal = document.getElementById('scancraftModal');
@@ -2351,17 +2530,21 @@
             a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
         });
 
-        // 4. Scroll-Reveal Animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
+        // 4. Scroll-Reveal Animations (Ensure all sections are visible immediately)
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
 
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        }
 
         // 5. Lightweight Slashboard Singlish -> Sinhala Live Converter (matches SinhalaEngine.kt rules)
         const SLANG = {
